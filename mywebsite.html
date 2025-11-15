@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omar – My personal website</title>
+  <style>
+    :root {
+      --bg: #f7f7f7;
+      --text: #222;
+      --card: #fff;
+      --primary: #0d6efd;
+    }
+
+    body.dark {
+      --bg: #121212;
+      --text: #f1f1f1;
+      --card: #1e1e1e;
+      --primary: #4dabf7;
+    }
+
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #6dd5fa, #ffffff);
+      color: var(--text);
+      transition: 0.3s ease;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255,255,255,0.1);
+      animation: move 6s infinite linear;
+    }
+
+    @keyframes move {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    nav {
+      background: var(--card);
+      padding: 15px 20px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(10px);
+    }
+
+    nav a {
+      margin: 0 10px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    #darkToggle {
+      background: var(--primary);
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    section {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: auto;
+      background: var(--card);
+      margin-top: 30px;
+      border-radius: 15px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      transition: 0.3s ease;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card canvas, .card img {
+      max-width: 100%;
+      max-height: 200px;
+      object-fit: contain;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      margin-top: 40px;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .social-icons a {
+      margin: 0 10px;
+      font-size: 40px;
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+
+    .social-icons a:active {
+      transform: scale(1.3) rotate(15deg);
+    }
+
+    #uploadProject {
+      margin: 20px 0;
+      padding: 12px 20px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s ease;
+    }
+
+    #uploadProject:hover {
+      background: #0056b3;
+      transform: translateY(-2px);
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Omar – My personal website</h1>
+    <p>Developer – Designer – Researcher – Ready to work</p>
+  </header>
+
+  <nav>
+    <div>
+      <a href="#about">Who am</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button id="darkToggle">Dark Mode</button>
+  </nav>
+
+  <section id="about">
+    <h2>Who am</h2>
+    <p>I'm Omar, and I work in technology, content creation, and programming. My goal is to provide professional and engaging work that helps companies grow and achieve their goals.</p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <ul>
+      <li>Web Development</li>
+      <li>Frontend Design</li>
+      <li>Project Management</li>
+      <li>Analysis & Report Writing</li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2>Business</h2>
+    <button id="uploadProject">Upload New Project</button>
+    <input type="file" id="fileInput" style="display:none" />
+    <div class="projects" id="projectList">
+      <div class="card"><h3>COMING SOON</h3></div>
+      <div class="card"><h3>COMING SOON</h3></div>
+      <div class="card"><h3>COMING SOON</h3></div>
+    </div>
+  </section>
+
+  <section id="games">
+    <h2>Games</h2>
+    <div class="projects">
+      <div class="card"><h3>COMING SOON</h3></div>
+      <div class="card"><h3>COMING SOON</h3></div>
+      <div class="card"><h3>COMING SOON</h3></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact me</h2>
+    <p>You can contact me via email:</p>
+    <p><strong>omar@example.com</strong></p>
+  </section>
+
+  <footer>
+    <div class="social-icons">
+      <a href="https://www.instagram.com/itomarsalah/" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" style="width:40px; height:40px; border-radius:50%;">
+      </a>
+      <a href="https://www.linkedin.com/in/yourprofile/" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" alt="LinkedIn" style="width:40px; height:40px; border-radius:50%;">
+      </a>
+    </div>
+    © All rights reserved to Omar
+  </footer>
+
+  <script>
+    const btn = document.getElementById('darkToggle');
+    btn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      btn.textContent = document.body.classList.contains('dark') ? 'Light Mode' : 'Dark Mode';
+    });
+
+    const uploadBtn = document.getElementById('uploadProject');
+    const fileInput = document.getElementById('fileInput');
+    const projectList = document.getElementById('projectList');
+
+    uploadBtn.addEventListener('click', () => {
+      fileInput.click();
+    });
+
+    fileInput.addEventListener('change', async (event) => {
+      const file = event.target.files[0];
+      if (file) {
+        const fileURL = URL.createObjectURL(file);
+        if (file.type === 'application/pdf') {
+          const fileReader = new FileReader();
+          fileReader.onload = async function() {
+            const typedarray = new Uint8Array(this.result);
+            const pdf = await pdfjsLib.getDocument(typedarray).promise;
+            const page = await pdf.getPage(1);
+            const scale = 0.5;
+            const viewport = page.getViewport({ scale });
+            const canvas = document.createElement('canvas');
+            const context = canvas.getContext('2d');
+            canvas.height = viewport.height;
+            canvas.width = viewport.width;
+            await page.render({ canvasContext: context, viewport: viewport }).promise;
+
+            const newCard = document.createElement('div');
+            newCard.classList.add('card');
+            newCard.appendChild(canvas);
+            newCard.style.cursor = 'pointer';
+            newCard.addEventListener('click', () => {
+              window.open(fileURL, '_blank');
+            });
+
+            projectList.appendChild(newCard);
+          };
+          fileReader.readAsArrayBuffer(file);
+        } else {
+          const img = document.createElement('img');
+          img.src = fileURL;
+          img.style.maxWidth = '100%';
+          img.style.maxHeight = '200px';
+          const newCard = document.createElement('div');
+          newCard.classList.add('card');
+          newCard.appendChild(img);
+          newCard.style.cursor = 'pointer';
+          newCard.addEventListener('click', () => {
+            window.open(fileURL, '_blank');
+          });
+          projectList.appendChild(newCard);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
